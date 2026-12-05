@@ -468,7 +468,7 @@
       const cx2 = SW / cols;
       for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
         let a = data[(y * cols + x) * 4 + 3] / 255; if (a < .04) continue; a *= .78 + .22 * Math.sin(x * 12.9898 + y * 78.233);
-        const px = x * cx2, py = y * ch, dx = px - mouse.x, dy = py - mouse.y, near = dx * dx + dy * dy < 9000;
+        const px = x * cx2, py = y * ch, dx = px - mouse.x, dy = py - mouse.y, near = dx * dx + dy * dy < 3200;
         let c = RAMP[Math.min(RAMP.length - 1, 1 + Math.floor(Math.pow(a, .6) * (RAMP.length - 1)))];
         if (near) c = '01#%&$'[(x * 3 + y * 7 + (t / 80 | 0)) % 6];
         const hash = (x * 73 + y * 151) % 97;
