@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Loon and Ledger</title>
+<meta name="description" content="How the Budget Bite app, made by Loon and Ledger, handles your information.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://loonandledger.com/privacy.html">
+<meta property="og:image" content="https://loonandledger.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy Policy — Loon and Ledger">
+<meta name="twitter:description" content="How the Budget Bite app handles your information.">
+<meta name="twitter:image" content="https://loonandledger.com/og.jpg">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="img/budget-bite-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #141414; --fg: #dedcd2; --dim: #8f8e86; --line: #2e2e2b; --teal: #96e6c6; --yellow: #e6d06c; }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 400 18px/1.65 "Newsreader", Georgia, serif; -webkit-font-smoothing: antialiased; }
+  .crt { pointer-events: none; position: fixed; inset: 0; background: repeating-linear-gradient(180deg, transparent 0 2px, rgba(0,0,0,.18) 2px 4px); }
+  header, main, footer { position: relative; max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  header { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; padding-bottom: 24px; }
+  header a { text-decoration: none; text-transform: uppercase; letter-spacing: .08em; font-size: 14px; opacity: .85; }
+  header a:hover { opacity: 1; }
+  header span { font: 500 11px "IBM Plex Mono", monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); }
+  a { color: var(--teal); }
+  h1 { font: 700 clamp(34px, 6vw, 52px)/1.1 "Cinzel", Georgia, serif; margin: 30px 0 8px; color: #f3efe4; }
+  h2 { font: 700 22px/1.25 "Cinzel", Georgia, serif; margin: 46px 0 12px; color: var(--teal); letter-spacing: .02em; }
+  h3 { font-weight: 500; font-size: 20px; margin: 28px 0 6px; color: #f3efe4; }
+  p, li { margin: 0 0 12px; }
+  .meta { font: 400 13px "IBM Plex Mono", monospace; color: var(--dim); margin-bottom: 34px; }
+  .box { border: 1px solid rgba(150,230,198,.35); padding: 16px 22px 6px; margin: 18px 0; box-shadow: 0 0 24px -12px rgba(150,230,198,.5); }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: 16px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font: 500 12px "IBM Plex Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+  .tw { overflow-x: auto; }
+  footer { border-top: 1px solid var(--line); margin-top: 70px; padding-top: 22px; padding-bottom: 40px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; color: var(--dim); font-size: 15px; }
+  footer a { color: inherit; text-decoration: none; }
+  footer a:hover { color: var(--fg); }
+</style>
+</head>
+<body>
+<div class="crt" aria-hidden="true"></div>
+<header><a href="index.html">← Loon and Ledger</a><span>Privacy</span></header>
+<main>
+
+<h1>Privacy Policy</h1>
+<p class="meta">For the Budget Bite app · Effective December 5, 2026</p>
+
+<p>Budget Bite is made by LOON AND LEDGER LTD. ("we", "us"), a corporation registered in Alberta, Canada. This policy explains what information the Budget Bite app collects, why, where it goes, and what control you have over it. It is written to describe what the app actually does — if the app changes, this document changes with it.</p>
+
+<p>We follow Canada's <em>Personal Information Protection and Electronic Documents Act</em> (PIPEDA) and Alberta's <em>Personal Information Protection Act</em> (PIPA).</p>
+
+<h2>The short version</h2>
+<div class="box">
+<ul>
+<li>We collect what the app needs to plan your meals: an email address, your body stats, your dietary preferences, and the plans and check-offs you make.</li>
+<li>We do not sell your data, show ads, or use advertising trackers. There are no analytics or crash-reporting SDKs in the app.</li>
+<li>Your location is used on your phone to find nearby stores and set your currency. It is never sent to our servers.</li>
+<li>You can delete your account and all of its data from inside the app, at any time, in one tap.</li>
+</ul>
+</div>
+
+<h2>What we collect and why</h2>
+
+<h3>Account</h3>
+<p><strong>Email address and password.</strong> Needed to create your account, sign you in, and let you recover access. Passwords are handled by our authentication provider (Supabase) and are never visible to us in plain text. If you sign in with Apple or Google, we receive the email address those services share with us and nothing else.</p>
+
+<h3>Body stats</h3>
+<p><strong>Sex, age, height, weight, and activity level.</strong> These are used to calculate your daily calorie target using the Mifflin-St Jeor equation, and to size Bowl Method portions. You enter them yourself during setup and can change them in Profile. We do not collect them from HealthKit or any other source.</p>
+
+<h3>Preferences and plans</h3>
+<p><strong>Protein goal, weekly budget, dietary preferences, allergies, disliked foods, excluded recipes, currency, and appearance settings.</strong> Used to generate plans you'll actually eat and to show the app the way you've set it up.</p>
+<p><strong>Your meal plans, grocery lists, which meals you've marked eaten and on which dates, favourites, and recipe ratings.</strong> This is the content of the app. It is stored on our servers so that it survives a reinstall or a new phone.</p>
+
+<h3>Suggestions</h3>
+<p>If you send us a suggestion from the Profile tab, we store the message, your email address, and the app version, so we can read it and follow up. Only you and we can see it.</p>
+
+<h3>Subscription status</h3>
+<p>Whether you have an active subscription or trial. Purchases are made through Apple; we never see your payment card or Apple ID password. See "Third parties" below.</p>
+
+<h2>What stays on your phone</h2>
+<p><strong>Location.</strong> If you allow it, the app uses your location for two things: to suggest your currency during setup, and to find grocery stores near you using Apple Maps. Your location, and the list of nearby stores, stay on your device. They are not sent to our servers and we cannot see them. You can decline location access and the app works normally without it.</p>
+<p><strong>Notifications.</strong> Reminders are scheduled locally on your device. We do not run a push-notification service and cannot send you messages remotely.</p>
+<p><strong>Free-trial record.</strong> The date your first free trial began on this phone, kept in the iPhone Keychain so that making a new account on the same phone doesn't restart the trial. It stays on your device and is not sent to us.</p>
+<p><strong>Sound and appearance choices.</strong> Stored on your device only.</p>
+
+<h2>Where your data is stored</h2>
+<p>Account and app data is stored with <strong>Supabase</strong>, our hosting and database provider, on servers located in the United States (Oregon). Data is encrypted in transit (TLS) and at rest. Access is restricted so that each account can only read and write its own rows — this is enforced by the database itself, not just by the app.</p>
+<p>A copy of your data is also kept on your device so the app works offline.</p>
+
+<h2>Third parties</h2>
+<p>We share data only with the services needed to run the app, and only the minimum each one needs.</p>
+<div class="tw"><table>
+<tr><th>Service</th><th>What they receive</th><th>Why</th></tr>
+<tr><td>Supabase</td><td>Everything listed under "What we collect"</td><td>Hosting, authentication, and database</td></tr>
+<tr><td>Apple (App Store / StoreKit)</td><td>Your purchase, handled entirely by Apple</td><td>Subscriptions and free trial billing</td></tr>
+<tr><td>Apple (Sign in with Apple)</td><td>Only if you choose it: the email Apple shares with us</td><td>Sign in</td></tr>
+<tr><td>Google (Sign in with Google)</td><td>Only if you choose it: the email Google shares with us</td><td>Sign in</td></tr>
+<tr><td>Apple Maps</td><td>Your location, on-device, via Apple's own Maps service</td><td>Nearby store lookup. Subject to Apple's privacy policy, not ours.</td></tr>
+<tr><td>Anthropic (Claude)</td><td>See below</td><td>AI coaching messages, when enabled</td></tr>
+</table></div>
+
+<h3>AI coaching</h3>
+<p>Budget Bite includes short encouragement messages and a weekly recap. As of the effective date these are written by the app itself and involve no third party. We may enable AI-written versions using Anthropic's Claude. If we do, what is sent to Anthropic is limited to a few numbers and one recipe name. For an encouragement message, that is figures such as "150g of protein against a 150g goal" or "$58 spent against a $60 budget". For the recap, it is how many plans you made, how much you saved, and the name of the recipe you rated highest (a recipe from Budget Bite's own catalog). <strong>Your name, email address, body stats, and anything you type are never sent to Anthropic.</strong> Anthropic does not use data sent through its API to train its models.</p>
+
+<h2>What we don't do</h2>
+<ul>
+<li>We don't sell, rent, or trade your personal information.</li>
+<li>We don't show advertising or use advertising identifiers.</li>
+<li>We don't use analytics or crash-reporting SDKs. The app contains no third-party tracking code.</li>
+<li>We don't read your contacts, photos, calendar, or health records.</li>
+<li>We don't track you across other apps or websites.</li>
+<li>We don't use cookies. The app doesn't use them, and neither does this page.</li>
+<li>We don't email you marketing. The only emails are the ones that complete your sign-up or reset your password, sent through our authentication provider.</li>
+</ul>
+
+<h2>Your choices and rights</h2>
+<p><strong>See and change your data.</strong> Everything we hold about you is visible and editable in the app: your stats in Profile → Body Stats, your preferences when making a plan, and so on.</p>
+<p><strong>Delete your account.</strong> Profile → Delete Account (also available on the subscription screen if your trial has ended) permanently removes your account and every row of data associated with it from our servers. This happens immediately and cannot be undone. You don't need to contact us to do it.</p>
+<p><strong>Location and notifications.</strong> Both can be turned off at any time in iOS Settings without affecting the rest of the app.</p>
+<p><strong>Access, correction, or complaint.</strong> Under PIPEDA and PIPA you may ask what personal information we hold about you and request corrections. Write to <a href="mailto:hello@loonandledger.com">hello@loonandledger.com</a>. We'll respond within 30 days. If you're not satisfied, you may complain to the <a href="https://www.priv.gc.ca/">Office of the Privacy Commissioner of Canada</a> or the <a href="https://oipc.ab.ca/">Office of the Information and Privacy Commissioner of Alberta</a>.</p>
+
+<h2>Data retention</h2>
+<p>We keep your data for as long as you have an account. When you delete your account, it is removed from our live database immediately. Encrypted backups held by our hosting provider are overwritten on their normal rotation, typically within 30 days.</p>
+
+<h2>Age</h2>
+<p>Budget Bite is intended for people aged 16 and over. Because the app gives calorie and weight-management guidance, we don't knowingly collect information from anyone under 16. When you create an account you confirm that you are 16 or older. If you believe a child under 16 has created an account, contact us at <a href="mailto:hello@loonandledger.com">hello@loonandledger.com</a> and we will delete it.</p>
+
+<h2>Future features</h2>
+<p>We may add an optional feature that sends your day's meals to you by text message. If we do, it will be strictly opt-in, you'll give us your phone number only when you turn it on, and you'll be able to stop it at any time by replying STOP or turning it off in the app. We'll update this policy before launching it.</p>
+
+<h2>Changes to this policy</h2>
+<p>If we change what the app collects or how it's used, we'll update this page and change the effective date at the top. For anything significant, we'll also tell you in the app.</p>
+
+<h2>Contact</h2>
+<p>LOON AND LEDGER LTD.<br>500 4th Avenue SW, Suite 2500<br>Calgary, Alberta T2P 2V6<br>Canada<br><a href="mailto:hello@loonandledger.com">hello@loonandledger.com</a></p>
+
+</main>
+<footer><span>© Loon and Ledger Ltd. 2026 · Alberta, Canada</span><span><a href="budget-bite.html">Budget Bite</a> · <a href="index.html">Home</a></span></footer>
+</body>
+</html>
