@@ -62,14 +62,21 @@
   @media (max-width: 700px) { .where { display: none; } }
 
   /* ----- hero ----- */
-  .hero { position: relative; height: 100vh; min-height: 600px; overflow: hidden; }
+  .hero { position: relative; height: 280vh; }
+  .hero-stick { position: sticky; top: 0; height: 100vh; min-height: 560px; overflow: hidden; }
+  .about-mark { position: absolute; left: 0; right: 0; top: 150vh; height: 60vh; pointer-events: none; }
+  .about-in { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 0 24px; opacity: 0; pointer-events: none; }
+  .about-in p { margin: 0; color: var(--fg); transition: transform .2s linear; }
+  .about-in p.lead { font-size: clamp(18px, 2.2vw, 24px); line-height: 1.45; }
+  .about-in .est { margin-top: 12px; font-size: 16px; }
   #scene { position: absolute; inset: 0; width: 100%; height: 100%; }
   .hero-in { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+  .hero-in > div { padding: 40px 30px; background: radial-gradient(ellipse at center, rgba(16,16,16,.78) 0%, rgba(16,16,16,.5) 45%, rgba(16,16,16,0) 72%); }
   .logo { margin: 0; font-family: var(--deco); font-weight: 900; line-height: .9; font-size: clamp(46px, 8.6vw, 136px); letter-spacing: -.01em; white-space: nowrap;
     color: transparent; background: repeating-linear-gradient(180deg, #a9f3d6 0 3px, #4d8f7a 3px 5px); -webkit-background-clip: text; background-clip: text;
     filter: drop-shadow(0 0 16px rgba(120,230,190,.42)); transform: perspective(900px) rotateX(8deg); }
   .logo .amp { background: repeating-linear-gradient(180deg, #ff8379 0 3px, #9c2d25 3px 5px); -webkit-background-clip: text; background-clip: text; font-size: .62em; vertical-align: .14em; padding: 0 .06em; filter: drop-shadow(0 0 12px rgba(255,90,78,.5)); }
-  @media (max-width: 640px) { .logo { white-space: normal; font-size: 15vw; } .logo .w { display: block; } }
+  @media (max-width: 640px) { .logo { font-size: 10.4vw; } }
   .tagline { margin-top: 22px; font-family: var(--mono); font-size: 12.5px; letter-spacing: .32em; text-transform: uppercase; color: var(--fg); opacity: .82; text-shadow: 0 0 10px rgba(0,0,0,.9); }
   @media (max-width: 640px) { .tagline { font-size: 10.5px; letter-spacing: .22em; padding: 0 20px; } }
   .nav { margin-top: 26px; display: flex; justify-content: center; align-items: center; gap: 22px; font-family: var(--serif); font-size: 15px; letter-spacing: .04em; }
@@ -212,28 +219,29 @@
 <div class="where" id="where" aria-hidden="true">About</div>
 
 <main>
-  <!-- HERO -->
+  <!-- HERO: scroll zooms into the loon, the lake turns to snow, About appears -->
   <section class="hero" id="top" data-name="Home">
-    <canvas id="scene" aria-hidden="true"></canvas>
-    <div class="hero-in">
-      <div>
-        <h1 class="logo" aria-label="Loon And Ledger"><span class="w">LOON</span><span class="amp">&amp;</span><span class="w">LEDGER</span></h1>
-        <div class="tagline">Apps &amp; websites · built in Canada</div>
-        <nav class="nav" aria-label="Main">
-          <a href="#services">Services</a><span>✧</span><a href="#work">Work</a><span>✧</span><a href="#contact">Contact</a>
-        </nav>
-        <div class="chev" aria-hidden="true">⌄<br>⌄</div>
+    <div class="hero-stick">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="hero-in" id="heroIn">
+        <div>
+          <h1 class="logo" aria-label="Loon And Ledger"><span class="w">LOON</span><span class="amp">&amp;</span><span class="w">LEDGER</span></h1>
+          <div class="tagline">Apps &amp; websites · built in Canada</div>
+          <nav class="nav" aria-label="Main">
+            <a href="#services">Services</a><span>✧</span><a href="#work">Work</a><span>✧</span><a href="#contact">Contact</a>
+          </nav>
+          <div class="chev" aria-hidden="true">⌄<br>⌄</div>
+        </div>
+      </div>
+      <div class="about-in" id="aboutIn">
+        <div>
+          <p class="lead">Loon And Ledger is a software company</p>
+          <p class="lead">that makes apps and websites for small businesses.</p>
+          <p class="est">✦ Est. 2026 ✦</p>
+        </div>
       </div>
     </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section class="about" id="about" data-name="About">
-    <div>
-      <p class="lead fade">Loon And Ledger is a software company</p>
-      <p class="lead fade">that makes apps and websites for small businesses.</p>
-      <p class="est fade">✦ Est. 2026 ✦</p>
-    </div>
+    <div id="about" class="about-mark" aria-hidden="true"></div>
   </section>
 
   <!-- SERVICES -->
@@ -395,10 +403,26 @@
     }
     ox.fillRect(x - w * .07, base - h * .02, w * .14, h * .08);
   };
+  const heroEl = $('#top'), heroIn = $('#heroIn'), aboutIn = $('#aboutIn'), aboutPs = [...aboutIn.querySelectorAll('p')];
+  let heroP = 0;
   const heroFrame = t => {
-    if (heroOn) {
+    heroP = prog(heroEl);
+    const zt = sm(clamp(heroP / .55, 0, 1)), fadeScene = sm(clamp((heroP - .42) / .2, 0, 1)), showAbout = sm(clamp((heroP - .56) / .16, 0, 1));
+    heroIn.style.opacity = String(1 - sm(clamp(heroP / .14, 0, 1)));
+    heroIn.style.transform = `scale(${1 + zt * .25})`;
+    heroIn.style.pointerEvents = heroP > .1 ? 'none' : '';
+    sc.style.opacity = String(1 - fadeScene);
+    aboutIn.style.opacity = String(showAbout);
+    aboutPs.forEach((p, i) => { p.style.transform = `translateY(${(1 - sm(clamp((heroP - .56 - i * .04) / .16, 0, 1))) * 24}px)`; });
+    if (heroOn && fadeScene < 1) {
+      ox.setTransform(1, 0, 0, 1, 0, 0);
       ox.clearRect(0, 0, cols, rows);
       const hz = rows * .62, mx = cols * .5, my = rows * .17, mr = rows * .1;
+      // where the loon is, so the camera can zoom onto it
+      const k = cols / (SW < 700 ? 430 : 880), lx = mx - 64 * k * 1.61 + Math.sin(t * .00022) * cols * .07 * (1 - zt), ly = rows * .8 - 44 * k + Math.sin(t * .002) * .4;
+      const z = 1 + zt * (SW < 700 ? 3.2 : 5.5), fx = lx + 64 * k * 1.61, fy = ly + 40 * k;
+      const Fx = lerp(fx, cols * .5, zt), Fy = lerp(fy, rows * .5, zt);
+      ox.setTransform(z, 0, 0, z, Fx - z * fx, Fy - z * fy);
       // moon: crisp disc with a soft halo
       const g = ox.createRadialGradient(mx, my, mr * .9, mx, my, mr * 3.2);
       g.addColorStop(0, 'rgba(255,255,255,.35)'); g.addColorStop(1, 'rgba(255,255,255,0)');
@@ -414,19 +438,18 @@
       // water: dark, with ripple dashes and a bright moon path down the middle
       for (let y = Math.floor(hz) + 1; y < rows; y++) for (let x = 0; x < cols; x++) {
         const d = y - hz, w = Math.sin(x * .17 + t * .0011 + d * .85) * .5 + Math.sin(x * .045 - t * .0006 + d * 1.1) * .5;
-        const half = 2 + d * 2.1, off2 = Math.sin(d * .7 + t * .002) * 1.6;
+        const half = 2 + d * (SW < 700 ? .85 : 2.1), off2 = Math.sin(d * .7 + t * .002) * 1.6;
         const path = Math.max(0, 1 - Math.abs(x - mx + off2) / half);
-        const rip = w > .45 ? (w - .45) * .5 : 0;
+        const rip = w > (SW < 700 ? .62 : .45) ? (w - (SW < 700 ? .62 : .45)) * .5 : 0;
         const v = path > 0 ? Math.max(rip, Math.pow(path, .7) * (.72 + w * .28) + (w > .1 ? .12 : 0)) : rip;
         if (v > .04) { ox.fillStyle = `rgba(255,255,255,${Math.min(1, v)})`; ox.fillRect(x, y, 1, 1); }
       }
       // framing pines
-      const sp = rows / 90;
+      const sp = Math.min(rows, cols * (SW < 700 ? .55 : 1)) / 90;
       [[cols * .04, 1.08, 104, 17, .8], [cols * .14, 1.04, 80, 13, .62], [cols * .23, .99, 54, 10, .45], [cols * .96, 1.08, 108, 17, .8], [cols * .86, 1.04, 82, 13, .62], [cols * .77, .99, 52, 10, .45]]
         .forEach(([x, b, h, w, a]) => pine(x, rows * b - 6 * sp, h * sp, w * sp * 1.6, a));
       // the loon: a dark silhouette drifting across the moon path
-      const k = cols / (SW < 700 ? 560 : 880), lx = mx - 64 * k * 1.61 + Math.sin(t * .00022) * cols * .07, ly = rows * .8 - 44 * k + Math.sin(t * .002) * .4;
-      heroLoon = { x: lx, y: ly, k };
+      heroLoon = { x: Fx - z * fx + z * lx, y: Fy - z * fy + z * ly, k: k * z };
       ox.save(); ox.translate(lx, ly); ox.scale(k * 1.61, k);
       ox.globalCompositeOperation = 'destination-out'; ox.fill(loonPath);
       ox.globalCompositeOperation = 'source-over'; ox.strokeStyle = 'rgba(255,255,255,.9)'; ox.lineWidth = 1.6 / k; ox.stroke(loonPath);
@@ -437,6 +460,7 @@
       // its reflection breaks up the path
       ox.save(); ox.translate(lx, ly + 112 * k); ox.scale(k * 1.61, -k * .45); ox.globalCompositeOperation = 'destination-out'; ox.globalAlpha = .5; ox.fill(loonPath); ox.restore();
       ox.globalCompositeOperation = 'source-over'; ox.globalAlpha = 1;
+      ox.setTransform(1, 0, 0, 1, 0, 0);
       const data = ox.getImageData(0, 0, cols, rows).data;
       sx.clearRect(0, 0, SW, SH);
       sx.font = `${ch}px "IBM Plex Mono", monospace`; sx.textBaseline = 'top';
@@ -475,6 +499,7 @@
     coin: sample(x => { x.lineWidth = 9; x.beginPath(); x.arc(110, 110, 98, 0, 6.283); x.stroke(); x.lineWidth = 2; x.beginPath(); x.arc(110, 110, 82, 0, 6.283); x.stroke(); x.translate(38, 74); x.scale(1.15, 1.15); x.fill(loonPath); x.fillRect(4, 64, 124, 2); }, .12),
     dust: Array.from({ length: N }, () => [(Math.random() - .5) * 4, (Math.random() - .5) * 2.6, (Math.random() - .5) * 2])
   };
+  SHAPES.snow = SHAPES.dust;
   const P = SHAPES.dust.map(p => [...p]);
   const view = { x: .5, y: .5, s: .3, a: 0, rot: 0, col: [214, 212, 202] };
   const goal = { shape: 'dust', x: .5, y: .5, s: .3, a: 0, col: [214, 212, 202] };
@@ -496,6 +521,17 @@
       }
     }
     if (view.a < .01) return;
+    if (goal.shape === 'snow') {
+      const t = performance.now();
+      fc.font = '12px "IBM Plex Mono", monospace'; fc.textAlign = 'center';
+      for (let i = 0; i < N; i++) {
+        const [x, y, z] = SHAPES.dust[i], sp2 = .012 + (i % 7) * .004;
+        const px = ((x + 2) / 4) * FW + Math.sin(t * .0007 + i) * 10, py = ((((y + 1.3) / 2.6) * FH + t * sp2) % (FH + 20)) - 10;
+        fc.fillStyle = `rgba(226,230,236,${(.18 + ((z + 1) / 2) * .6) * view.a})`;
+        fc.fillText(i % 9 === 0 ? '*' : i % 4 === 0 ? '+' : '·', px, py);
+      }
+      return;
+    }
     const R = Math.min(FW, FH) * view.s, cx = FW * view.x, cy = FH * view.y, c = Math.cos(spin), s = Math.sin(spin);
     const [r, g, b] = view.col.map(v => v | 0);
     fc.font = '11px "IBM Plex Mono", monospace'; fc.textAlign = 'center';
@@ -630,14 +666,15 @@
     const max = document.documentElement.scrollHeight - innerHeight, pg = max > 0 ? scrollY / max : 0;
     thumb.style.top = pg * (innerHeight - 70) + 'px';
     where.style.top = (innerHeight * .06 + pg * innerHeight * .84) + 'px';
-    const sec = active(); if (where.textContent !== sec.dataset.name) where.textContent = sec.dataset.name;
+    heroFrame(t);
+    const sec = active(), label = sec.id === 'top' && heroP > .5 ? 'About' : sec.dataset.name; if (where.textContent !== label) where.textContent = label;
     let g = { shape: 'dust', x: .5, y: .5, s: .4, a: 0, col: [214, 212, 202] };
     if (sec.id === 'services') g = services(prog(svc)); else services(prog(svc));
     if (sec.id === 'work') { const gr = document.querySelector('.gallery').getBoundingClientRect(); g = gr.top < innerHeight * .55 ? { shape: 'cloud', x: .5, y: .5, s: .5, a: .14, col: [185, 160, 255] } : workGoal(); }
     if (sec.id === 'contact') g = { shape: 'coin', x: innerWidth < 860 ? .5 : .3, y: innerWidth < 860 ? .3 : .5, s: innerWidth < 860 ? .3 : .34, a: innerWidth < 860 ? .22 : 1, col: [214, 212, 202] };
-    if (sec.id === 'about') g = { shape: 'dust', x: .5, y: .5, s: .45, a: .25, col: [214, 212, 202] };
+    if (sec.id === 'top' && heroP > .4) g = { shape: 'snow', x: .5, y: .5, s: .45, a: sm(clamp((heroP - .4) / .2, 0, 1)) * (1 - sm(clamp((heroP - .92) / .08, 0, 1)) * .6), col: [226, 230, 236] };
     Object.assign(goal, g);
-    heroFrame(t); particles(); coinFrame(t);
+    particles(); coinFrame(t);
     if (!reduce) requestAnimationFrame(loop);
   };
   const kick = () => requestAnimationFrame(loop);
