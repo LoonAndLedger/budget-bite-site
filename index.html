@@ -385,7 +385,7 @@
     ch = SW < 700 ? 8 : 10; cw = ch * .62; cols = Math.ceil(SW / cw); rows = Math.ceil(SH / ch); off.width = cols; off.height = rows;
   };
   fitScene(); addEventListener('resize', fitScene);
-  sc.parentElement.addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  sc.parentElement.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; mouse.x = e.clientX; mouse.y = e.clientY; });
   sc.parentElement.addEventListener('pointerleave', () => { mouse.x = mouse.y = -1e4; });
   new IntersectionObserver(es => { heroOn = es[0].isIntersecting; }).observe(sc);
   const RAMP = ' .,:;-=+*#%@';
